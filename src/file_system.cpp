@@ -1,6 +1,8 @@
 #include "file_system.hpp"
 
 #include <stdexcept>
+#include <iostream>
+
 
 FileSystem::FileSystem(int totalBlocks, const std::vector<DiskSegment>& initialSegments) {
 
@@ -49,16 +51,40 @@ OperationResult FileSystem::execute(const FileOperation& operation,
 }
 
 OperationResult FileSystem::createFile(const FileOperation& operation) {
-    // TODO, nesta ordem:
-    // 1. já existe arquivo com esse nome? -> falha (decisão sua, documente)
-    // 2. quantidade de blocos <= 0? -> falha
-    // 3. início = findFirstFit(...)
-    //    NOT_FOUND -> "O processo X não pode criar o arquivo Y (falta de espaço)."
-    // 4. placeFile(..., operation.pid)
-    //    -> "O processo X criou o arquivo Y (blocos ...)."
+
+    if (files.find(operation.fileName) != files.end()) {
+        // Já tem um arquivo com esse nome
+        throw std::runtime_error("Arquivo já existe com esse nome: " + operation.fileName);
+        // Renomear para filename(1...n) com regex seria interessante aqui
+    }
+
+    if (operation.blockCount <= 0) {
+        throw std::runtime_error("Arquivo com tamanho inválido: " + operation.fileName);
+    }
+
+    int firstBlock = findFirstFit(operation.blockCount);
+    if (firstBlock == NOT_FOUND) {
+        throw std::runtime_error(
+            "O processo " + std::to_string(operation.pid) + " não pode criar o arquivo " + operation.fileName
+        );
+    }    
+
+    placeFile(operation.fileName, firstBlock, operation.blockCount, operation.pid);
+
+    OperationResult result;
+    result.success = true;
+    result.message = "O processo " + std::to_string(operation.pid) + "criou o arquivo " + operation.fileName;
+
+    return result;
 }
 
 OperationResult FileSystem::deleteFile(const FileOperation& operation, const Process& process) {
+    
+    if (files.find(operation.fileName) == files.end()) {
+        // Não tem um arquivo com esse nome
+        throw std::runtime_error(
+            "O processo " + std::to_string(operation.pid) + " não conseguiu apagar o arquivo " + operation.fileName + " porque ele não existe");
+    }
     // TODO:
     // 1. procurar no map; não achou ->
     //    "O processo X não pode deletar o arquivo Y porque ele não existe."
