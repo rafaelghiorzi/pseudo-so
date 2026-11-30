@@ -70,7 +70,7 @@ private:
         int ownerPid   = 0;
     };
 
-    static constexpr int NO_ONWER  = -1; // arquivos iniciais no disco
+    static constexpr int NO_OWNER  = -1; // arquivos iniciais no disco
     static constexpr int NOT_FOUND = -1; // first-fit sem espaço
 
     std::vector<std::string> blocks;         // nome do arquivo em cada bloco ("" = livre)
@@ -81,6 +81,9 @@ private:
     
     OperationResult deleteFile(const FileOperation& operation, const Process& process);
     OperationResult createFile(const FileOperation& operation);
+
+    static OperationResult success(const std::string& message);
+    static OperationResult failure(const std::string& message);
     
     int findFirstFit(int blockCount) const;
     static std::string formatBlockList(int firstBlock, int blockCount);
