@@ -42,7 +42,7 @@ struct Process {
     int queueEntryTick       = 0; // tick que entrou na fila atual (usado no aging)
     
     // Resultados
-    int pageFaultCount;
+    int pageFaultCount = 0;
 
 
     Process(int processId, int arrival, int basePriority, int cpuTime,

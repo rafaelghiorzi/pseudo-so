@@ -108,7 +108,7 @@ namespace {
 
 } // namespace
 
-std::vector<Process> readProcesses(const std::string& path) {
+std::vector<Process> readProcess(const std::string& path) {
     std::ifstream file(path);
     if (!file.is_open()) {
         throw std::runtime_error("Não foi possível abrir " + path);
