@@ -53,15 +53,26 @@ bool ResourceManager::canAllocate(const Process& process) const {
 }
 
 bool ResourceManager::allocate(const Process& process) {
-    // TODO, nesta ordem:
-    // 1. se !canAllocate(process), retornar false (não altera nada)
-    // 2. se process.isRealTime(), retornar true
-    // 3. marcar o dono (process.pid) em cada recurso pedido:
-    //    - scanner == 1 -> scannerOwner = process.pid
-    //    - modem == 1   -> modemOwner = process.pid
-    //    - printer > 0  -> printerOwners[printer - 1] = process.pid
-    //    - sata > 0     -> sataOwners[sata - 1] = process.pid
-    // 4. retornar true
+
+    if (!canAllocate(process)){
+        return false;
+    }
+    if (process.isRealTime()){
+        return true;
+    }
+    if (process.devices.scanner == 1){
+        scannerOwner = process.pid;
+    }
+    if (process.devices.modem == 1){
+        modemOwner = process.pid;
+    }
+    if (process.devices.printer > 0){
+        printerOwners[process.devices.printer - 1] = process.pid;
+    }
+    if (process.devices.sata > 0){
+        sataOwners[process.devices.sata - 1] = process.pid;
+    }
+    return true;
 }
 
 void ResourceManager::release(const Process& process) {
