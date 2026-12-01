@@ -76,10 +76,20 @@ bool ResourceManager::allocate(const Process& process) {
 }
 
 void ResourceManager::release(const Process& process) {
-    // TODO:
-    // Percorrer todos os recursos e voltar para FREE os que pertencem a process.pid:
-    // - se scannerOwner == process.pid -> scannerOwner = FREE
-    // - se modemOwner   == process.pid -> modemOwner = FREE
-    // - para cada slot em printerOwners: se slot == process.pid -> slot = FREE
-    // - para cada slot em sataOwners:    se slot == process.pid -> slot = FREE
+    if (scannerOwner == process.pid){
+        scannerOwner = FREE;
+    } 
+    if (modemOwner == process.pid){
+        modemOwner = FREE;
+    } 
+    for (int& slot : printerOwners){
+        if (slot == process.pid){
+            slot = FREE;
+        }
+    }
+    for (int& slot : sataOwners){
+        if (slot == process.pid){
+            slot = FREE;
+        }
+    }
 }
