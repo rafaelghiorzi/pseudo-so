@@ -4,19 +4,35 @@
 #include <string>
 
 bool ResourceManager::hasRequestedDevices(const DeviceRequest& devices) {
-    // TODO:
-    // Retornar true se qualquer campo de devices (scanner, printer, modem, sata) for != 0
+    return devices.scanner !=0 || devices.printer != 0 || devices.modem != 0 || devices.sata != 0;
 }
 
 void ResourceManager::validateRequest(const Process& process) {
-    // TODO, nesta ordem:
-    // 1. scanner fora de [0, 1] -> lançar std::runtime_error com PID e valor inválido
-    // 2. modem fora de [0, 1]   -> lançar std::runtime_error com PID e valor inválido
-    // 3. printer fora de [0, PRINTER_COUNT] -> lançar std::runtime_error
-    // 4. sata fora de [0, SATA_COUNT]       -> lançar std::runtime_error
-    // 5. process.isRealTime() && hasRequestedDevices(process.devices)
-    //    -> definir e documentar decisão (ex.: lançar std::runtime_error, pois
-    //       processos de tempo real não podem requisitar recursos de E/S)
+
+    if (process.devices.scanner < 0  || process.devices.scanner > 1){
+        throw std::runtime_error("PID " + std::to_string(process.pid) + 
+        ": scanner inválido " + std::to_string(process.devices.scanner) + " (esperado 0 ou 1)");
+    }
+        
+    if (process.devices.modem < 0  || process.devices.modem > 1){
+        throw std::runtime_error("PID " + std::to_string(process.pid) + 
+        ": modem inválido " + std::to_string(process.devices.modem) + " (esperado 0 ou 1)");
+    }
+
+    if (process.devices.printer < 0  || process.devices.printer > PRINTER_COUNT){
+        throw std::runtime_error("PID " + std::to_string(process.pid) + 
+        ": impressora inválida " + std::to_string(process.devices.printer) + " (esperado 0, 1 ou 2)");
+    }
+
+    if (process.devices.sata < 0  || process.devices.sata > SATA_COUNT){
+        throw std::runtime_error("PID " + std::to_string(process.pid) + 
+        ": sata inválido " + std::to_string(process.devices.sata) + " (esperado 0, 1 ou 2)");
+    }
+
+    if (process.isRealTime() && hasRequestedDevices(process.devices)){
+        throw std::runtime_error("PID " + std::to_string(process.pid) + 
+        ": Processos real time não podem alocar E/S");
+    }
 }
 
 bool ResourceManager::canAllocate(const Process& process) const {
