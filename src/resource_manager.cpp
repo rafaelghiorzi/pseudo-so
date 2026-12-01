@@ -36,15 +36,20 @@ void ResourceManager::validateRequest(const Process& process) {
 }
 
 bool ResourceManager::canAllocate(const Process& process) const {
-    // TODO, nesta ordem:
-    // 1. chamar validateRequest(process)
-    // 2. se process.isRealTime(), retornar true (não precisa de E/S)
-    // 3. checar cada recurso pedido:
-    //    - scanner == 1 && scannerOwner != FREE -> false
-    //    - modem == 1   && modemOwner != FREE   -> false
-    //    - printer > 0  && printerOwners[printer - 1] != FREE -> false
-    //    - sata > 0     && sataOwners[sata - 1] != FREE       -> false
-    // 4. se todos os recursos pedidos estiverem livres, retornar true
+
+    validateRequest(process);
+
+    if (process.isRealTime()){
+        return true;
+    }
+
+    // checa cada recurso pedido:
+    const bool scannerOK = process.devices.scanner == 0 || scannerOwner == FREE;
+    const bool modemOK = process.devices.modem == 0 || modemOwner == FREE;
+    const bool printerOK = process.devices.printer == 0 || printerOwners [process.devices.printer - 1] == FREE; 
+    const bool sataOK = process.devices.sata == 0 || sataOwners [process.devices.sata - 1] == FREE;
+    // se todos os recursos pedidos estiverem livres, retornar true
+    return scannerOK && modemOK && printerOK && sataOK;
 }
 
 bool ResourceManager::allocate(const Process& process) {
