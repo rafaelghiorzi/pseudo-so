@@ -10,6 +10,9 @@
 
 <!-- TODO: Organização das pastas e papel de cada módulo -->
 
+### Memória
+LRU usa linked list, Tabela direta map<int, int>
+
 ## Como Compilar
 
 <!-- TODO: Comandos de build e limpeza -->
