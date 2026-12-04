@@ -5,17 +5,17 @@
 #include <string>
 
 std::deque<int>& ProcessQueues::userQueue(int priority) {
-    if (priority < HIGHEST_USER_PRIORITY || priority > LOWEST_USER_PRIORITY) {
+    if (priority < Process::HIGHEST_USER_PRIORITY || priority > Process::LOWEST_USER_PRIORITY) {
         throw std::runtime_error("prioridade de usuário inválida " + std::to_string(priority));
     }
-    return user[priority - HIGHEST_USER_PRIORITY];
+    return user[priority - Process::HIGHEST_USER_PRIORITY];
 }
 
 const std::deque<int>& ProcessQueues::userQueue(int priority) const {
-    if (priority < HIGHEST_USER_PRIORITY || priority > LOWEST_USER_PRIORITY) {
+    if (priority < Process::HIGHEST_USER_PRIORITY || priority > Process::LOWEST_USER_PRIORITY) {
         throw std::runtime_error("prioridade de usuário inválida " + std::to_string(priority));
     }
-    return user[priority - HIGHEST_USER_PRIORITY];
+    return user[priority - Process::HIGHEST_USER_PRIORITY];
 }
 
 void ProcessQueues::removePid(std::deque<int>& queue, int pid) {
