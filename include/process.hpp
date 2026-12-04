@@ -4,13 +4,16 @@
 #include <vector>
 
 constexpr int REAL_TIME_PRIORITY = 0;
+constexpr int HIGHEST_USER_PRIORITY = 1;
 constexpr int LOWEST_USER_PRIORITY = 3;
 
 // Estados que um processo pode admitir
 enum class ProcessState {
-    WaitingAdmission,
-    Ready,
-    Finished
+    NotArrived,       // ainda não chegou (arrivalTime > tick atual)
+    WaitingAdmission, // na fila global, esperando memória e dispositivos
+    Ready,            // admitido: está em uma fila de prontos (ou executando)
+    Finished,
+    Rejected          // working set maior que a área de memória do processo
 };
 
 // Dispositivos de E/S solicitados por um processo (4 últimas colunas de processes.txt).
@@ -35,7 +38,7 @@ struct Process {
     std::vector<int> referenceString; // prenchida depois com string.txt
 
     // Estados da simulação, que mudam durante a execução
-    ProcessState state       = ProcessState::WaitingAdmission;
+    ProcessState state       = ProcessState::NotArrived;
     int priority             = 0; // prioridade atual (feedback e aging mudam esse)
     int remainingCpuTime     = 0;
     int executedInstructions = 0;
@@ -62,6 +65,16 @@ struct Process {
 
     bool isFinished() const {
         return remainingCpuTime == 0;
+    }
+
+    // Prioridade lida da entrada: 0 (tempo real) ou 1 a 3 (usuário)
+    bool hasValidPriority() const {
+        return initialPriority >= REAL_TIME_PRIORITY && initialPriority <= LOWEST_USER_PRIORITY;
+    }
+
+    // Já executou ao menos uma instrução (já foi despachado alguma vez)
+    bool hasStarted() const {
+        return executedInstructions > 0;
     }
 };
 
