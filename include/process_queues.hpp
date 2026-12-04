@@ -38,7 +38,7 @@ public:
     void moveUserProcess(int pid, int fromPriority, const Process& process);
 
 private:
-    static constexpr int USER_QUEUE_COUNT = LOWEST_USER_PRIORITY - HIGHEST_USER_PRIORITY + 1;
+    static constexpr int USER_QUEUE_COUNT = Process::LOWEST_USER_PRIORITY - Process::HIGHEST_USER_PRIORITY + 1;
 
     std::deque<int> global;
     std::deque<int> realTime;

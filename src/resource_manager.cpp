@@ -27,7 +27,7 @@ std::string ResourceManager::findRequestProblem(const Process& process) {
     }
 
     if (process.isRealTime() && hasRequestedDevices(devices)){
-        return "Processos real time não podem alocar E/S";
+        return "processos real time não podem alocar E/S";
     }
 
     return "";

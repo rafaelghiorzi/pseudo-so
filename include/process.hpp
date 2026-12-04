@@ -3,10 +3,6 @@
 
 #include <vector>
 
-constexpr int REAL_TIME_PRIORITY = 0;
-constexpr int HIGHEST_USER_PRIORITY = 1;
-constexpr int LOWEST_USER_PRIORITY = 3;
-
 // Estados que um processo pode admitir
 enum class ProcessState {
     NotArrived,       // ainda não chegou (arrivalTime > tick atual)
@@ -27,6 +23,10 @@ struct DeviceRequest {
 };
 
 struct Process {
+
+    static constexpr int REAL_TIME_PRIORITY = 0;
+    static constexpr int HIGHEST_USER_PRIORITY = 1;
+    static constexpr int LOWEST_USER_PRIORITY = 3;
 
     // Dados lidos na entrada
     int pid             = 0;

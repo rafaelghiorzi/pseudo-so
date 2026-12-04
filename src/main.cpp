@@ -24,7 +24,7 @@ struct InputPaths {
 
 InputPaths parseArguments(int argc, char* argv[]) {
     if (argc != 4) {
-        throw std::runtime_error(std::string("Uso: ") + argv[0] + "<processes.txt> <files.txt> <references.txt>");
+        throw std::runtime_error(std::string("Uso: ") + argv[0] + " <processes.txt> <files.txt> <references.txt>");
     }
     return InputPaths{argv[1], argv[2], argv[3]};
 }
@@ -38,27 +38,28 @@ void printExecution(const std::vector<ExecutionEvent>& events, const std::vector
 
         switch (event.type) {
             case ExecutionEventType::Rejected:
-                printProcessRejected(process, event.reason);
+                output::printProcessRejected(process, event.reason);
                 break;
 
             case ExecutionEventType::Dispatched:
-                printDispatcherHeader(process);
+                output::printDispatcherHeader(process);
                 break;
 
             case ExecutionEventType::Started:
-                printProcessStart(process);
+                output::printProcessStart(process);
                 pidOnCpu = process.pid;
                 break;
 
             case ExecutionEventType::Instruction:
                 if (event.pid != pidOnCpu) {
-                    printProcessResume(process);
+                    output::printProcessResume(process);
+                    pidOnCpu = event.pid;
                 }
-                printProcessInstruction(process, event.instructionNumber);
+                output::printProcessInstruction(process, event.instructionNumber);
                 break;
 
             case ExecutionEventType::Finished:
-                printProcessFinish(process);
+                output::printProcessFinish(process);
                 break;
         }
     }
@@ -80,9 +81,9 @@ std::vector<OperationResult> executeFileOperations(FileSystem& fileSystem,
 int runPseudoOS(const InputPaths& paths) {
     // Toda entrada é lida e validada antes de qualquer saída
     // Para um arquivo malformado não interromper a simulação no meio
-    std::vector<Process> processes = readProcess(paths.processes);
-    readReferenceStrings(paths.references, processes);
-    FileSystemInput diskInput = readFileSystemInput(paths.files);
+    std::vector<Process> processes = parser::readProcess(paths.processes);
+    parser::readReferenceStrings(paths.references, processes);
+    FileSystemInput diskInput = parser::readFileSystemInput(paths.files);
     FileSystem fileSystem(diskInput.totalBlocks, diskInput.initialSegments);
 
     Memory memory;
@@ -92,8 +93,8 @@ int runPseudoOS(const InputPaths& paths) {
     printExecution(scheduler.run(), processes);
 
     std::vector<OperationResult> results = executeFileOperations(fileSystem, diskInput.operations, processes);
-    printFileSystemReport(results, fileSystem);
-    printPageFaultSummary(processes);
+    output::printFileSystemReport(results, fileSystem);
+    output::printPageFaultSummary(processes);
     return 0;
 }
 

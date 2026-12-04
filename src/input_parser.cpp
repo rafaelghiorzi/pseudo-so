@@ -108,6 +108,8 @@ namespace {
 
 } // namespace
 
+namespace parser {
+
 std::vector<Process> readProcess(const std::string& path) {
     std::ifstream file(path);
     if (!file.is_open()) {
@@ -215,3 +217,5 @@ FileSystemInput readFileSystemInput(const std::string& path) {
     }
     return input;
 }
+
+} // namespace parser

@@ -116,7 +116,7 @@ void Scheduler::applyAging() {
         Process& process = processes[pid];
         const bool waitedTooLong = currentTick - process.queueEntryTick >= AGING_THRESHOLD;
 
-        if (waitedTooLong && process.priority > HIGHEST_USER_PRIORITY) {
+        if (waitedTooLong && process.priority > Process::HIGHEST_USER_PRIORITY) {
             const int oldPriority = process.priority;
             --process.priority;
             process.queueEntryTick = currentTick;
@@ -185,7 +185,7 @@ void Scheduler::finishProcess(Process& process) {
 
 // Realimentação: quem usou o quantum inteiro desce 1 nível e vai para o fim da fila
 void Scheduler::requeueAfterQuantum(Process& process) {
-    process.priority = std::min(process.priority + 1, LOWEST_USER_PRIORITY);
+    process.priority = std::min(process.priority + 1, Process::LOWEST_USER_PRIORITY);
     process.queueEntryTick = currentTick + 1;
     queues.addToReady(process);
 }

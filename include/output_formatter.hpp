@@ -10,6 +10,7 @@
 #include <string>
 
 //  Responsável por padronizar toda a saída do pseudo-SO na tela
+namespace output {
 
 // Imprime o bloco "dispatcher =>" com os dados do processo selecionado
 void printDispatcherHeader(const Process& process);
@@ -33,5 +34,7 @@ void printFileSystemReport(const std::vector<OperationResult>& results,
 // Imprime o resumo final de faltas de página de cada processo:
 // "P<pid> = <pageFaultCount> faltas de páginas"
 void printPageFaultSummary(const std::vector<Process>& processes);
+
+} // namespace output
 
 #endif // OUTPUT_FORMATTER_HPP

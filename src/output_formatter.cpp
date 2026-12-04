@@ -2,6 +2,8 @@
 
 #include <iostream>
 
+namespace output {
+
 void printDispatcherHeader(const Process& process) {
     // TODO: Exibir informações de despacho do processo 
 }
@@ -34,3 +36,5 @@ void printFileSystemReport(const std::vector<OperationResult>& results,
 void printPageFaultSummary(const std::vector<Process>& processes) {
     // TODO: Exibir total de faltas de página por processo 
 }
+
+} // namespace output
