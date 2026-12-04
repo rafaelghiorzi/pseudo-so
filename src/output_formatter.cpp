@@ -18,6 +18,14 @@ void printProcessFinish(const Process& process) {
     // TODO: Exibir encerramento do processo 
 }
 
+void printProcessResume(const Process& process) {
+    // TODO: Exibir cabeçalho do processo que volta à CPU
+}
+
+void printProcessRejected(const Process& process, const std::string& reason) {
+    // TODO: Exibir recusa do processo e o motivo
+}
+
 void printFileSystemReport(const std::vector<OperationResult>& results,
                            const FileSystem& fileSystem) {
     // TODO: Exibir resultado das operações de arquivo e mapa de ocupação do disco 

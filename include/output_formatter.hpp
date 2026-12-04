@@ -7,6 +7,7 @@
 #include "process.hpp"
 
 #include <vector>
+#include <string>
 
 //  Responsável por padronizar toda a saída do pseudo-SO na tela
 
@@ -18,6 +19,11 @@ void printProcessStart(const Process& process);
 void printProcessInstruction(const Process& process, int instructionNumber);
 // Imprime o encerramento do processo: "P<pid> return SIGINT"
 void printProcessFinish(const Process& process);
+// Imprime o cabeçalho "process <pid> =>" quando um processo volta à CPU após preempção
+void PrintProcessResume(const Process& process);
+// Imprime que o processo foi recusado na chegada e o motivo
+void printProcessRejected(const Process& process, const std::string& reason);
+
 
 // Imprime o relatório completo do sistema de arquivos:
 // cabeçalho "Sistema de arquivos =>", resultado de cada operação e mapa do disco

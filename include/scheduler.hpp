@@ -61,6 +61,7 @@ private:
     bool hasFutureArrivals() const;
 
     void handleArrivals();
+    static std::string findRejectionReason(const Process& process);
     void admitWaitingProcesses();
     bool tryAdmit(Process& process);
     void applyAging();

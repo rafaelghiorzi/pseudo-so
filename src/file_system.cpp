@@ -51,6 +51,10 @@ OperationResult FileSystem::execute(const FileOperation& operation, const std::v
         return failure("O processo " + std::to_string(operation.pid) + " não existe.");
     }
 
+    if (processes[operation.pid].state == ProcessState::Rejected) {
+        return failure("O processo " + std::to_string(operation.pid) + " foi rejeitado e não executou");
+    }
+
     if (operation.type == FileOperationType::Create) {
         return createFile(operation);
     }

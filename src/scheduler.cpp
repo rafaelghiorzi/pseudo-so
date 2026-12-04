@@ -58,6 +58,14 @@ bool Scheduler::hasFutureArrivals() const {
     });
 }
 
+// Motivo para recusar o processo na chegada; vazio se pode ser admitido algum dia
+std::string Scheduler::findRejectionReason(const Process& process) {
+    if (!Memory::canEverFit(process)) {
+        return "conjunto de trabalho maior que a área de memória do processo";
+    }
+    return ResourceManager::findRequestProblem(process);
+}
+
 // Chegadas do tick atual entram na fila global, na ordem do PID
 void Scheduler::handleArrivals() {
     for (Process& process : processes) {
@@ -65,10 +73,10 @@ void Scheduler::handleArrivals() {
             continue;
         }
 
-        if (!Memory::canEverFit(process)) {
+        const std::string rejectionReason = findRejectionReason(process);
+        if (!rejectionReason.empty()) {
             process.state = ProcessState::Rejected;
-            addEvent(ExecutionEventType::Rejected, process.pid, 0,
-                     "conjunto de trabalho maior que a área de memória do processo");
+            addEvent(ExecutionEventType::Rejected, process.pid, 0, rejectionReason);
             continue;
         }
 
