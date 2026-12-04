@@ -20,7 +20,7 @@ void printProcessInstruction(const Process& process, int instructionNumber);
 // Imprime o encerramento do processo: "P<pid> return SIGINT"
 void printProcessFinish(const Process& process);
 // Imprime o cabeçalho "process <pid> =>" quando um processo volta à CPU após preempção
-void PrintProcessResume(const Process& process);
+void printProcessResume(const Process& process);
 // Imprime que o processo foi recusado na chegada e o motivo
 void printProcessRejected(const Process& process, const std::string& reason);
 
