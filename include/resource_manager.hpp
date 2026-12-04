@@ -3,6 +3,7 @@
 
 #include "process.hpp"
 
+#include <string>
 #include <array>
 
 class ResourceManager {
@@ -20,6 +21,10 @@ public:
 
     // Libera todos os dispositivos atualmente alocados para o processo.
     void release(const Process& process);
+
+    // Descreve por que o pedido de E/S do processo é inválido (vazio se for válido)
+    // Inválido: índice de dispositivo fora do intervalo, ou processo de tempo real pedindo E/S
+    static std::string findRequestProblem(const Process& process);
 
 private:
     static constexpr int FREE          = -1; // dispositivo livre

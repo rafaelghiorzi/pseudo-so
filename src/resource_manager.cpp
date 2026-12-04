@@ -7,31 +7,36 @@ bool ResourceManager::hasRequestedDevices(const DeviceRequest& devices) {
     return devices.scanner !=0 || devices.printer != 0 || devices.modem != 0 || devices.sata != 0;
 }
 
+std::string ResourceManager::findRequestProblem(const Process& process) {
+    const DeviceRequest& devices = process.devices;
+
+    if (devices.scanner < 0  || devices.scanner > 1){
+        return "scanner inválido " + std::to_string(devices.scanner) + " (esperado 0 ou 1)";
+    }
+
+    if (devices.modem < 0  || devices.modem > 1){
+        return "modem inválido " + std::to_string(devices.modem) + " (esperado 0 ou 1)";
+    }
+
+    if (devices.printer < 0  || devices.printer > PRINTER_COUNT){
+        return "impressora inválida " + std::to_string(devices.printer) + " (esperado 0, 1 ou 2)";
+    }
+
+    if (devices.sata < 0  || devices.sata > SATA_COUNT){
+        return "sata inválido " + std::to_string(devices.sata) + " (esperado 0, 1 ou 2)";
+    }
+
+    if (process.isRealTime() && hasRequestedDevices(devices)){
+        return "Processos real time não podem alocar E/S";
+    }
+
+    return "";
+}
+
 void ResourceManager::validateRequest(const Process& process) {
-
-    if (process.devices.scanner < 0  || process.devices.scanner > 1){
-        throw std::runtime_error("PID " + std::to_string(process.pid) + 
-        ": scanner inválido " + std::to_string(process.devices.scanner) + " (esperado 0 ou 1)");
-    }
-        
-    if (process.devices.modem < 0  || process.devices.modem > 1){
-        throw std::runtime_error("PID " + std::to_string(process.pid) + 
-        ": modem inválido " + std::to_string(process.devices.modem) + " (esperado 0 ou 1)");
-    }
-
-    if (process.devices.printer < 0  || process.devices.printer > PRINTER_COUNT){
-        throw std::runtime_error("PID " + std::to_string(process.pid) + 
-        ": impressora inválida " + std::to_string(process.devices.printer) + " (esperado 0, 1 ou 2)");
-    }
-
-    if (process.devices.sata < 0  || process.devices.sata > SATA_COUNT){
-        throw std::runtime_error("PID " + std::to_string(process.pid) + 
-        ": sata inválido " + std::to_string(process.devices.sata) + " (esperado 0, 1 ou 2)");
-    }
-
-    if (process.isRealTime() && hasRequestedDevices(process.devices)){
-        throw std::runtime_error("PID " + std::to_string(process.pid) + 
-        ": Processos real time não podem alocar E/S");
+    const std::string problem = findRequestProblem(process);
+    if (!problem.empty()){
+        throw std::runtime_error("Requisição de E/S inválida para PID " + std::to_string(process.pid) + ": " + problem);
     }
 }
 
@@ -93,3 +98,4 @@ void ResourceManager::release(const Process& process) {
         }
     }
 }
+
