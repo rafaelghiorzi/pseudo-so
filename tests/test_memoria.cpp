@@ -25,7 +25,7 @@ static Process makeProcess(int pid, int priority, int workingSet, const std::vec
 // Aloca um processo sozinho na memória e devolve as faltas da string
 static int faultsFor(int workingSet, const std::vector<int>& references) {
     Memory memory;
-    Process process = makeProcess(0, REAL_TIME_PRIORITY, workingSet, references);
+    Process process = makeProcess(0, Process::REAL_TIME_PRIORITY, workingSet, references);
     memory.allocate(process);
     return memory.runReferenceString(process);
 }
@@ -51,7 +51,7 @@ static void testPreload() {
 
 static void testAreas() {
     Memory memory;
-    Process realTime = makeProcess(0, REAL_TIME_PRIORITY, 8, {});
+    Process realTime = makeProcess(0, Process::REAL_TIME_PRIORITY, 8, {});
     Process user = makeProcess(1, 1, 12, {});
     Process extraUser = makeProcess(2, 1, 1, {});
 
@@ -70,7 +70,7 @@ static void testAreas() {
     memory.release(user);
     check(memory.canAllocate(extraUser), "depois de liberar, o próximo cabe");
 
-    check(!Memory::canEverFit(makeProcess(3, REAL_TIME_PRIORITY, 9, {})),
+    check(!Memory::canEverFit(makeProcess(3, Process::REAL_TIME_PRIORITY, 9, {})),
           "tempo real com 9 frames nunca cabe");
     check(!Memory::canEverFit(makeProcess(4, 2, 13, {})),
           "usuário com 13 frames nunca cabe");
