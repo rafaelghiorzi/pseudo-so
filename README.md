@@ -1,4 +1,4 @@
-# Pseudo-SO Multiprogramado — Fundamentos de Sistemas Operacionais (UnB)
+# Pseudo-SO Multiprogramado - Fundamentos de Sistemas Operacionais (UnB)
 
 Simulador de um Sistema Operacional multiprogramado desenvolvido para a disciplina de **Fundamentos de Sistemas Operacionais (FSO)** da Universidade de Brasília (Profa. Aletéia Patrícia Favacho de Araújo).
 
