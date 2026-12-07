@@ -7,7 +7,7 @@
 #include <map>
 #include <vector>
 
-// Memória principal simulada com paginação (Seção 1.2 da especificação):
+// Memória principal simulada com paginação:
 // - 20 frames de 1 KB: frames 0..7 só para tempo real, frames 8..19 só para usuário;
 // - cada processo reserva, ao ser admitido, uma quantidade de frames igual ao
 //   tamanho máximo do seu conjunto de trabalho (working set);

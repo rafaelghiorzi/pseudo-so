@@ -28,7 +28,7 @@ struct ExecutionEvent {
 };
 
 // Escalonador do pseudo-SO, com 1 tick = 1 instrução = 1 ms (o quantum):
-// - tempo real: FIFO sem preempção (Seção 1.1);
+// - tempo real: FIFO sem preempção;
 // - usuário: 3 filas com realimentação (quem gasta o quantum desce 1 nível) e aging
 //   (quem espera AGING_THRESHOLD ticks na mesma fila sobe 1 nível);
 // - admissão tudo-ou-nada: um processo só sai da fila global quando há memória
